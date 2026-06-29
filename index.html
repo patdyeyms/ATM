@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BPI ATM</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="atm-machine">
+
+  <!-- ══ MACHINE FACE ══ -->
+  <div class="machine-face">
+
+    <!-- Top brand bar -->
+    <div class="machine-brand-bar">
+      <div class="bpi-logo">
+        <div class="bpi-logo-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="#C8001A"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="#C8001A"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="#C8001A"/><rect x="13" y="13" width="5" height="5" rx="1" fill="#C8001A"/></svg>
+        </div>
+        <span class="bpi-wordmark">BPI<small>Bank of the Philippine Islands</small></span>
+      </div>
+      <div class="machine-status-pill"><span class="status-led"></span>ONLINE</div>
+    </div>
+
+    <!-- ══ MAIN PANEL: side-buttons + screen + side-buttons ══ -->
+    <div class="main-panel">
+
+      <!-- Left function buttons -->
+      <div class="fn-col fn-left">
+        <div class="fn-btn" id="fn-l0" onclick="fnClick('left',0)"></div>
+        <div class="fn-btn" id="fn-l1" onclick="fnClick('left',1)"></div>
+        <div class="fn-btn" id="fn-l2" onclick="fnClick('left',2)"></div>
+        <div class="fn-btn" id="fn-l3" onclick="fnClick('left',3)"></div>
+      </div>
+
+      <!-- Screen -->
+      <div class="screen-housing">
+        <div class="screen-bezel">
+          <div class="atm-screen" id="atm-screen">
+
+            <!-- Screen header bar -->
+            <div class="screen-topbar">
+              <span class="screen-topbar-title" id="screen-title">BPI ATM</span>
+              <span class="screen-topbar-time" id="screen-time"></span>
+            </div>
+
+            <!-- Screen content -->
+            <div class="screen-content">
+
+              <!-- PIN -->
+              <div class="screen-section active" id="screen-pin">
+                <div class="sc-pin-hero">
+                  <div class="sc-eyebrow">Secure Login</div>
+                  <div class="sc-title">Enter your PIN</div>
+                  <div class="sc-sub">Type your 4-digit Personal Identification Number.</div>
+                </div>
+                <div class="pin-row">
+                  <span class="pin-row-label">PIN</span>
+                  <div class="pin-dots">
+                    <div class="pin-dot" id="d0"></div>
+                    <div class="pin-dot" id="d1"></div>
+                    <div class="pin-dot" id="d2"></div>
+                    <div class="pin-dot" id="d3"></div>
+                  </div>
+                </div>
+                <div class="attempts-row">
+                  <span class="att-label">Attempts</span>
+                  <div class="attempt-pip ok" id="pip0"></div>
+                  <div class="attempt-pip ok" id="pip1"></div>
+                  <div class="attempt-pip ok" id="pip2"></div>
+                </div>
+                <div class="msg-box hidden" id="pin-msg">
+                  <svg class="msg-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                  <span id="pin-msg-text"></span>
+                </div>
+              </div>
+
+              <!-- MENU -->
+              <div class="screen-section" id="screen-menu">
+                <div class="sc-eyebrow">Main Menu</div>
+                <div class="sc-greeting">Good day, PATRICK JAMES LAURON</div>
+                <div class="sc-sub" style="margin-bottom:14px;">Select a transaction.</div>
+                <div class="menu-list">
+                  <div class="menu-row" onclick="goTo('screen-balance')">
+                    <div class="menu-fn-tag">F1</div>
+                    <div class="menu-row-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></div>
+                    <span>Check Balance</span>
+                  </div>
+                  <div class="menu-row" onclick="goTo('screen-deposit')">
+                    <div class="menu-fn-tag">F2</div>
+                    <div class="menu-row-icon"><svg viewBox="0 0 24 24"><path d="M11 9h2V6h3V4h-3V1h-2v3H8v2h3v3zm-1 11c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-8.9-5h7.45c.75 0 1.41-.41 1.75-1.03l3.86-7.01L22.26 6l-3.87 7H11.1L6.27 2H2v2h2.27l4.73 11z"/></svg></div>
+                    <span>Deposit</span>
+                  </div>
+                  <div class="menu-row" onclick="goTo('screen-withdraw')">
+                    <div class="menu-fn-tag">F3</div>
+                    <div class="menu-row-icon"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></div>
+                    <span>Withdraw</span>
+                  </div>
+                  <div class="menu-row" onclick="goTo('screen-changepin')">
+                    <div class="menu-fn-tag">F4</div>
+                    <div class="menu-row-icon"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+                    <span>Change PIN</span>
+                  </div>
+                  <div class="menu-row exit-row" onclick="doExit()">
+                    <div class="menu-fn-tag">F5</div>
+                    <div class="menu-row-icon"><svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg></div>
+                    <span>Exit / Eject Card</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CHECK BALANCE -->
+              <div class="screen-section" id="screen-balance">
+                <div class="sc-nav-row">
+                  <button class="sc-back-btn" onclick="goTo('screen-menu')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+                  <div class="sc-eyebrow" style="margin:0;">Account Balance</div>
+                </div>
+                <div class="balance-card">
+                  <div class="bc-chip"></div>
+                  <div class="bc-acct">Savings &nbsp;••••&nbsp;5892</div>
+                  <div class="bc-amount"><span class="bc-peso">₱</span><span id="bal-display">0.00</span></div>
+                  <div class="bc-name">PATRICK JAMES LAURON &nbsp;·&nbsp; <span id="bal-time"></span></div>
+                </div>
+                <div class="tx-log-label">Recent Transactions</div>
+                <div id="tx-log"></div>
+                <button class="sc-primary-btn" onclick="showAnother('info','Balance retrieved successfully.')">Done</button>
+              </div>
+
+              <!-- DEPOSIT -->
+              <div class="screen-section" id="screen-deposit">
+                <div class="sc-nav-row">
+                  <button class="sc-back-btn" onclick="goTo('screen-menu')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+                  <div class="sc-eyebrow" style="margin:0;">Cash Deposit</div>
+                </div>
+                <div class="amount-field">
+                  <div class="af-label">Amount to Deposit</div>
+                  <div class="af-value"><span class="af-peso">₱</span><span id="dep-val"></span><span class="af-cursor"></span></div>
+                  <div class="af-hint">Enter any amount greater than ₱0.00</div>
+                </div>
+                <div class="msg-box hidden" id="dep-msg">
+                  <svg class="msg-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                  <span id="dep-msg-text"></span>
+                </div>
+              </div>
+
+              <!-- WITHDRAW -->
+              <div class="screen-section" id="screen-withdraw">
+                <div class="sc-nav-row">
+                  <button class="sc-back-btn" onclick="goTo('screen-menu')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+                  <div class="sc-eyebrow" style="margin:0;">Cash Withdrawal</div>
+                </div>
+                <div class="quick-btns">
+                  <button class="quick-btn" onclick="quickAmt(200)">₱200</button>
+                  <button class="quick-btn" onclick="quickAmt(500)">₱500</button>
+                  <button class="quick-btn" onclick="quickAmt(1000)">₱1,000</button>
+                  <button class="quick-btn" onclick="quickAmt(2000)">₱2,000</button>
+                </div>
+                <div class="amount-field">
+                  <div class="af-label">Amount to Withdraw</div>
+                  <div class="af-value"><span class="af-peso">₱</span><span id="with-val"></span><span class="af-cursor"></span></div>
+                  <div class="af-hint">Multiples of ₱100 only &nbsp;·&nbsp; Available: ₱<span id="with-bal-hint">0.00</span></div>
+                </div>
+                <div class="msg-box hidden" id="with-msg">
+                  <svg class="msg-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                  <span id="with-msg-text"></span>
+                </div>
+              </div>
+
+              <!-- CHANGE PIN -->
+              <div class="screen-section" id="screen-changepin">
+                <div class="sc-nav-row">
+                  <button class="sc-back-btn" onclick="goTo('screen-menu')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+                  <div class="sc-eyebrow" style="margin:0;">Change PIN</div>
+                </div>
+                <div class="cp-progress"><div class="cp-dot active" id="cps0"></div><div class="cp-dot" id="cps1"></div><div class="cp-dot" id="cps2"></div></div>
+                <div class="cp-step-lbl" id="cp-step-label">Step 1 of 3 — Verify current PIN</div>
+                <div class="pin-row">
+                  <span class="pin-row-label">PIN</span>
+                  <div class="pin-dots">
+                    <div class="pin-dot" id="cp0"></div>
+                    <div class="pin-dot" id="cp1"></div>
+                    <div class="pin-dot" id="cp2"></div>
+                    <div class="pin-dot" id="cp3"></div>
+                  </div>
+                </div>
+                <div class="msg-box hidden" id="cp-msg">
+                  <svg class="msg-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                  <span id="cp-msg-text"></span>
+                </div>
+              </div>
+
+              <!-- RECEIPT -->
+              <div class="screen-section" id="screen-receipt">
+                <div class="sc-eyebrow" style="margin-bottom:10px;">Transaction Receipt</div>
+
+                <!-- Receipt slip -->
+                <div class="receipt-slip">
+                  <div class="receipt-header">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#C8001A"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="5" height="5" rx="1"/></svg>
+                    <span>BPI · Bank of the Philippine Islands</span>
+                  </div>
+                  <div class="receipt-divider"></div>
+
+                  <div class="receipt-tx-type" id="rcpt-type">Cash Deposit</div>
+
+                  <div class="receipt-rows">
+                    <div class="receipt-row">
+                      <span class="rcpt-label">Date</span>
+                      <span class="rcpt-value" id="rcpt-date">—</span>
+                    </div>
+                    <div class="receipt-row">
+                      <span class="rcpt-label">Time</span>
+                      <span class="rcpt-value" id="rcpt-time">—</span>
+                    </div>
+                    <div class="receipt-row">
+                      <span class="rcpt-label">Reference</span>
+                      <span class="rcpt-value mono" id="rcpt-ref">—</span>
+                    </div>
+                    <div class="receipt-row">
+                      <span class="rcpt-label">Account</span>
+                      <span class="rcpt-value mono" id="rcpt-acct">—</span>
+                    </div>
+                  </div>
+
+                  <div class="receipt-divider dashed"></div>
+
+                  <div class="receipt-amount-row">
+                    <span class="rcpt-label">Amount</span>
+                    <span class="rcpt-amount" id="rcpt-amount">—</span>
+                  </div>
+                  <div class="receipt-amount-row" style="margin-top:4px;">
+                    <span class="rcpt-label">New Balance</span>
+                    <span class="rcpt-value mono" id="rcpt-balance" style="font-weight:600;">—</span>
+                  </div>
+
+                  <div class="receipt-divider" style="margin-top:10px;"></div>
+                  <div class="receipt-footer">Thank you for banking with BPI</div>
+                </div>
+
+                <!-- Receipt prompt -->
+                <div class="rcpt-prompt">Would you like a receipt?</div>
+                <div class="rcpt-btns">
+                  <button class="rcpt-btn yes" id="rcpt-yes-btn" onclick="receiptYes()">
+                    <svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+                    Print Receipt
+                  </button>
+                  <button class="rcpt-btn no" onclick="receiptNo()">
+                    <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                    No Thanks
+                  </button>
+                </div>
+              </div>
+
+              <!-- ANOTHER TRANSACTION -->
+              <div class="screen-section" id="screen-another">
+                <div class="result-banner" id="another-banner">
+                  <div class="rb-icon" id="another-icon"><svg id="another-svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                  <div>
+                    <div class="rb-label" id="another-label">Success</div>
+                    <div class="rb-text" id="another-result"></div>
+                  </div>
+                </div>
+                <div class="sc-title" style="font-size:0.82rem;margin-bottom:4px;">Another transaction?</div>
+                <div class="sc-sub" style="margin-bottom:16px;">Select an option to continue or end your session.</div>
+                <div class="another-btns">
+                  <button class="another-btn yes" onclick="goTo('screen-menu')">Yes, continue</button>
+                  <button class="another-btn no"  onclick="doExit()">No, exit</button>
+                </div>
+              </div>
+
+              <!-- GOODBYE -->
+              <div class="screen-section" id="screen-bye">
+                <div class="center-screen">
+                  <div class="cs-icon green"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+                  <div class="cs-title">Thank you for banking with BPI</div>
+                  <div class="cs-sub">Your card has been ejected. Please collect your card and receipt.</div>
+                  <div class="cs-care"><strong>(02) 889-10000</strong> &nbsp;·&nbsp; BPI Customer Care &nbsp;·&nbsp; 24/7</div>
+                </div>
+              </div>
+
+              <!-- LOCKED -->
+              <div class="screen-section" id="screen-locked">
+                <div class="center-screen">
+                  <div class="cs-icon red"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+                  <div class="cs-title red">Account Temporarily Locked</div>
+                  <div class="cs-sub">Locked after 3 incorrect PIN attempts.</div>
+                  <div class="cs-care"><strong>(02) 889-10000</strong> &nbsp;·&nbsp; Visit any BPI branch to unlock</div>
+                </div>
+              </div>
+
+            </div><!-- /screen-content -->
+          </div><!-- /atm-screen -->
+        </div><!-- /screen-bezel -->
+      </div><!-- /screen-housing -->
+
+      <!-- Right function buttons -->
+      <div class="fn-col fn-right">
+        <div class="fn-btn" id="fn-r0" onclick="fnClick('right',0)"></div>
+        <div class="fn-btn" id="fn-r1" onclick="fnClick('right',1)"></div>
+        <div class="fn-btn" id="fn-r2" onclick="fnClick('right',2)"></div>
+        <div class="fn-btn" id="fn-r3" onclick="fnClick('right',3)"></div>
+      </div>
+
+    </div><!-- /main-panel -->
+
+    <!-- ══ LOWER PANEL ══ -->
+    <div class="lower-panel">
+
+      <!-- Top row: receipt left · keypad center · card right -->
+      <div class="lower-top-row">
+
+        <!-- LEFT: Receipt slot -->
+        <div class="lower-col lower-col-left">
+          <div class="slot-label-text">RECEIPT</div>
+          <div class="receipt-slot-opening">
+            <div class="receipt-slot-lines">
+              <div class="rsl"></div>
+              <div class="rsl"></div>
+              <div class="rsl"></div>
+            </div>
+          </div>
+          <div class="slot-sublabel">Please collect<br>your receipt</div>
+        </div>
+
+        <!-- CENTER: Keypad -->
+        <div class="lower-col lower-col-center">
+          <div class="keypad">
+            <div class="key" onclick="pressKey('1')">1</div>
+            <div class="key" onclick="pressKey('2')">2</div>
+            <div class="key" onclick="pressKey('3')">3</div>
+            <div class="key clr-key func" onclick="pressClear()">CLR</div>
+            <div class="key" onclick="pressKey('4')">4</div>
+            <div class="key" onclick="pressKey('5')">5</div>
+            <div class="key" onclick="pressKey('6')">6</div>
+            <div class="key cancel-key func" onclick="pressCancel()">CNCL</div>
+            <div class="key" onclick="pressKey('7')">7</div>
+            <div class="key" onclick="pressKey('8')">8</div>
+            <div class="key" onclick="pressKey('9')">9</div>
+            <div class="key enter-key func" onclick="pressEnter()">ENTR</div>
+            <div class="key blank"></div>
+            <div class="key" onclick="pressKey('0')">0</div>
+            <div class="key del-key func" onclick="pressBack()">&#9003;</div>
+            <div class="key blank"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Card + deposit slots -->
+        <div class="lower-col lower-col-right">
+          <div class="slot-label-text">INSERT CARD</div>
+          <div class="card-slot-opening">
+            <div class="card-slot-inner"></div>
+          </div>
+          
+          <div class="atm-dispenses-notice">
+            Dispenses<br>&#8369;100 &amp; &#8369;1,000
+          </div>
+        </div>
+
+      </div><!-- /lower-top-row -->
+
+      <!-- Bottom: Cash dispenser spanning full width -->
+      <div class="lower-bottom-row">
+        <div class="cash-bottom-label">PLEASE GET CASH HERE</div>
+        <div class="cash-slot-wide"></div>
+      </div>
+
+    </div><!-- /lower-panel -->
+
+  </div><!-- /machine-face -->
+</div><!-- /atm-machine -->
+
+<script src="script.js"></script>
+</body>
+</html>
